@@ -14,6 +14,44 @@ public class Main {
 
         System.out.println("bir işlem seçiniz:(+,-,*,/):");
         char islem =scanner.next().charAt(0);
+
+        double sonuc =0;
+        boolean gecerliIslem =true;
+
+        switch (islem){
+            case'+':
+                sonuc= sayi1+sayi2;
+                break;
+            case'-':
+                sonuc=sayi1-sayi2;
+                break;
+
+            case('*'):
+                sonuc=sayi1*sayi2;
+                break;
+
+            case('/'):
+                if(sayi2!=0){
+                    sonuc=sayi1/sayi2;
+                }else{
+                    System.out.println("hata! bir sayı sıfıra bölünemez.");
+                    gecerliIslem=false;
+
+                }
+                break;
+            default:
+                System.out.println("hata geçersiz işlem girdiniz");
+                gecerliIslem= false;
+
+
+
+
+
+        }
+        if(gecerliIslem){
+            System.out.println("sonuç:"+sonuc);
+        }
+        scanner.close();
     }
 
 }
