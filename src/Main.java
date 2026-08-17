@@ -9,11 +9,13 @@ public class Main {
         System.out.println("birinci sayıyı giriniz:");
         double sayi1= scanner.nextDouble();
 
+        System.out.println("bir işlem seçiniz:(+,-,*,/,!):");
+        char islem =scanner.next().charAt(0);
+
         System.out.println("ikinci sayiyi giriniz;");
         double sayi2 = scanner.nextDouble();
 
-        System.out.println("bir işlem seçiniz:(+,-,*,/):");
-        char islem =scanner.next().charAt(0);
+
 
         double sonuc =0;
         boolean gecerliIslem =true;
@@ -39,6 +41,9 @@ public class Main {
 
                 }
                 break;
+            case '!':
+                sonuc =faktoriyel((int) sayi1);//type casting
+                break;
             default:
                 System.out.println("hata geçersiz işlem girdiniz");
                 gecerliIslem= false;
@@ -52,6 +57,20 @@ public class Main {
             System.out.println("sonuç:"+sonuc);
         }
         scanner.close();
+    }
+
+    public static long faktoriyel(int n) {
+        if (n < 0) {
+            System.out.println("hata negatif sayıların faktoriyeli hesaplanamaz.");
+            return -1;
+        }
+        long sonuc = 1;
+        for (int i = 1; i<=n; i++){
+            sonuc *=i;
+
+        }
+        return sonuc;
+
     }
 
 }
